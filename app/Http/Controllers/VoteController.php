@@ -50,7 +50,8 @@ class VoteController extends Controller
             return back()->with('error', 'Vous avez déjà voté pour cette élection.');
         }
 
-        LogActivite::log('vote', "Vote pour « {$candidat->prenom} {$candidat->nom} » dans « {$election->titre} »");
+        // [SÉCURITÉ] Le journal ne dit jamais pour quel candidat l'étudiant a voté
+        LogActivite::log('vote', "Vote enregistré dans « {$election->titre} »");
 
         return redirect()->route('elections.resultats', $election)
             ->with('success', 'Votre vote a été enregistré avec succès !');
